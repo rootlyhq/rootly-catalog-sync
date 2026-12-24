@@ -13,7 +13,7 @@ require (
 	github.com/oapi-codegen/nullable v1.2.0
 	github.com/rootlyhq/rootly-go v0.17.0
 	github.com/spf13/cobra v1.10.2
-	github.com/zclconf/go-cty v1.20.0
+	github.com/zclconf/go-cty v1.20.1
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/term v0.49.0
 	gopkg.in/yaml.v3 v3.0.1
