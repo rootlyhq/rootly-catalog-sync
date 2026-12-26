@@ -228,3 +228,29 @@ func TestSaveTokensPreservesOtherFields(t *testing.T) {
 		t.Errorf("ClientID = %q, want %q (was overwritten)", cfg.ClientID, "my-client-id")
 	}
 }
+
+func TestIsReadOnly(t *testing.T) {
+	tests := []struct {
+		name  string
+		scope any
+		want  bool
+	}{
+		{"only read scopes", "openid ir.incidents:read oc.alerts:read", true},
+		{"identity scopes only", "openid profile email", true},
+		{"one write scope", "openid ir.incidents:read ir.catalogs:write", false},
+		{"full access", "openid all", false},
+		{"full incident response access", "openid ir.all", false},
+		{"full on-call access", "openid oc.all", false},
+		{"scope missing from response", nil, false},
+		{"empty scope", "", false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			tok := (&oauth2.Token{}).WithExtra(map[string]any{"scope": tt.scope})
+			if got := IsReadOnly(tok); got != tt.want {
+				t.Errorf("IsReadOnly() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
