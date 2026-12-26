@@ -3,6 +3,7 @@ package client
 import (
 	"bytes"
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -10,6 +11,8 @@ import (
 	"net/http"
 	"strconv"
 	"time"
+
+	"github.com/rootlyhq/rootly-catalog-sync/oauth"
 )
 
 // retryHTTPClient wraps an *http.Client with retry logic.
@@ -46,6 +49,9 @@ func (rc *retryHTTPClient) Do(req *http.Request) (*http.Response, error) {
 		}
 
 		resp, err := rc.inner.Do(req)
+		if errors.Is(err, oauth.ErrReadOnlyLogin) {
+			return nil, err
+		}
 		if err != nil {
 			lastErr = err
 			if attempt < rc.maxRetries {
