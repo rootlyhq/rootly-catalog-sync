@@ -24,6 +24,7 @@ type OAuthData struct {
 	RefreshToken string    `yaml:"refresh_token"`
 	ExpiresAt    time.Time `yaml:"expires_at"`
 	TokenType    string    `yaml:"token_type"`
+	Scope        string    `yaml:"scope,omitempty"`
 }
 
 func Dir() string {

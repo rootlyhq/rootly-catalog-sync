@@ -33,6 +33,11 @@ By default, connects to api.rootly.com. Set ROOTLY_API_URL to target a different
 	RunE: runLogin,
 }
 
+const readOnlyNotice = `
+This login is read-only, so syncing changes to Rootly will fail.
+To allow changes, run "rootly-catalog-sync login" again and select write permissions on the authorization page.
+`
+
 func runLogin(cmd *cobra.Command, args []string) error {
 	ctx := cmd.Context()
 
@@ -67,6 +72,9 @@ func runLogin(cmd *cobra.Command, args []string) error {
 	}
 
 	_, _ = fmt.Fprintf(cmd.OutOrStderr(), "Login successful! Tokens saved.\n")
+	if oauth.IsReadOnly(tok) {
+		_, _ = fmt.Fprint(cmd.OutOrStderr(), readOnlyNotice)
+	}
 	return nil
 }
 

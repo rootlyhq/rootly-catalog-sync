@@ -71,6 +71,7 @@ export ROOTLY_API_KEY=rootly_...
 
 ```bash
 # Login via browser (Authorization Code + PKCE)
+# Select write permissions on the authorization page so syncs can make changes
 rootly-catalog-sync login
 
 # Tokens saved to ~/.rootly-catalog-sync/config.yaml
