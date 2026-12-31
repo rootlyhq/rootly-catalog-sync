@@ -5,7 +5,7 @@ go 1.26.12
 require (
 	charm.land/lipgloss/v2 v2.1.1
 	github.com/Masterminds/sprig/v3 v3.3.0
-	github.com/bmatcuk/doublestar/v4 v4.10.7
+	github.com/bmatcuk/doublestar/v4 v4.10.9
 	github.com/charmbracelet/bubbletea v1.3.11
 	github.com/google/go-github/v72 v72.0.0
 	github.com/google/go-jsonnet v0.22.0
